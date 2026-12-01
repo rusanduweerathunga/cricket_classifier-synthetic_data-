@@ -45,3 +45,14 @@ plt.savefig(REPORTS / "confusion_matrix.png", dpi=150, bbox_inches="tight")
 MODEL.parent.mkdir(exist_ok=True)
 joblib.dump(pipe, MODEL)
 print("Model saved ->", MODEL)
+
+# Feature importance
+import numpy as np
+names = pipe.named_steps["prep"].get_feature_names_out()
+importances = pipe.named_steps["clf"].feature_importances_
+order = np.argsort(importances)
+
+plt.figure(figsize=(8, 5))
+plt.barh(names[order], importances[order])
+plt.title("Feature Importance")
+plt.savefig(REPORTS / "feature_importance.png", dpi=150, bbox_inches="tight")
